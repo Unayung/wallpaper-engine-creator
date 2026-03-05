@@ -190,7 +190,7 @@ export function LayerCanvas({
   return (
     <div
       ref={containerRef}
-      className="w-full bg-muted/30 rounded-lg flex items-center justify-center overflow-hidden"
+      className="w-full max-h-[50vh] bg-muted/30 rounded-lg flex items-center justify-center overflow-hidden"
       style={{ aspectRatio: `${canvasWidth}/${canvasHeight}` }}
     >
       <canvas

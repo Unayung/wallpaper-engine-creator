@@ -14,7 +14,7 @@ export default function App() {
         </p>
       </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-6">
+      <main className="max-w-7xl mx-auto px-6 py-6">
         <Tabs defaultValue="video">
           <TabsList className="grid w-full grid-cols-3 mb-6">
             <TabsTrigger value="video" className="gap-2">
