@@ -1,73 +1,84 @@
-# React + TypeScript + Vite
+# Wallpaper Creator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web-based tool for creating wallpaper packages compatible with [Open Wallpaper Engine](https://github.com/Unayung/wallpaper-engine-mac). Build custom wallpapers from videos, websites, or layered images — no coding required.
 
-Currently, two official plugins are available:
+## Screenshots
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Video Wallpaper
+Drop a video file, set metadata, and export a ready-to-use wallpaper package.
 
-## React Compiler
+![Video tab](screenshots/video-tab.png)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Web Wallpaper
+Paste a YouTube/Vimeo URL or upload your own HTML/CSS/JS files.
 
-## Expanding the ESLint configuration
+![Web tab](screenshots/web-tab.png)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Scene Wallpaper
+Compose layered images on a canvas with positioning, transparency, and blend modes.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+![Scene tab](screenshots/scene-tab.png)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Wallpaper Types
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Type | Input | Best For |
+|------|-------|----------|
+| **Video** | MP4, WebM, MOV | Looping video backgrounds |
+| **Web** | URL or HTML/CSS/JS files | Interactive or animated wallpapers, YouTube/Vimeo streams |
+| **Scene** | Image layers (PNG, JPG) | Static or multi-layer compositions with transparency and blend effects |
+
+## How It Works
+
+1. **Choose a wallpaper type** — Video, Web, or Scene
+2. **Add your content** — drop a video, paste a URL, or add image layers
+3. **Set metadata** — title, tags, content rating, and preview image
+4. **Download** — exports a `.zip` containing a ready-to-import wallpaper folder
+
+### What's Inside the Zip
+
+The downloaded zip contains a folder structured for Open Wallpaper Engine:
+
+```
+My Wallpaper/
+  project.json          # Wallpaper metadata (title, type, file reference)
+  preview.jpg           # Thumbnail shown in the wallpaper browser
+  video.mp4             # (Video type) The video file
+  index.html            # (Web type) Entry point HTML
+  scene.json            # (Scene type) Layer composition data
+  materials/            # (Scene type) Material definitions per layer
+  models/               # (Scene type) Model references per layer
+  layer_name.png        # (Scene type) Image assets
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Importing Into Open Wallpaper Engine
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. Download the wallpaper package from the creator
+2. Unzip the file
+3. Move the extracted folder to:
+   ```
+   ~/Documents/wallpaper-engine-mac/
+   ```
+4. The wallpaper appears automatically in Open Wallpaper Engine's browser
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Alternatively, drag and drop the folder directly onto the Open Wallpaper Engine window.
+
+## Development
+
+```bash
+# Install dependencies
+npm install
+
+# Start dev server
+npm run dev
+
+# Build for production
+npm run build
 ```
+
+## Tech Stack
+
+- React 19 + TypeScript
+- Vite
+- Tailwind CSS v4
+- shadcn/ui components
+- JSZip for package generation
